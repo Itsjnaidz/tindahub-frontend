@@ -1,0 +1,670 @@
+/* ============================================================
+   TINDAHUB FRONTEND - RESPONSIVE & DEVICE FRAME STYLES
+   Device switching, mobile frames, responsive layouts
+   ============================================================ */
+
+/* ============================================================
+   DEVICE CONTROL PANEL
+   ============================================================ */
+
+.device-control-panel {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-accent) 100%);
+  padding: var(--spacing-md) var(--spacing-lg);
+  box-shadow: 0 4px 16px rgba(255, 106, 0, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.device-control-label {
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.device-toggle-group {
+  display: flex;
+  gap: var(--spacing-md);
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-full);
+}
+
+.device-toggle-btn {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border: none;
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  font-family: var(--font-family);
+}
+
+.device-toggle-btn:hover {
+  color: white;
+}
+
+.device-toggle-btn.active {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS & MEDIA QUERIES
+   ============================================================ */
+
+/* Mobile First Approach */
+
+/* Small devices (portrait phones, 320px and up) */
+@media (max-width: 640px) {
+  html {
+    font-size: 14px;
+  }
+
+  .container {
+    padding: var(--spacing-md);
+  }
+
+  .col-12 { flex-basis: 100%; }
+  .col-6 { flex-basis: calc(50% - var(--spacing-md)); }
+  .col-4 { flex-basis: 100%; }
+  .col-3 { flex-basis: 100%; }
+  .col-2 { flex-basis: 100%; }
+  .col-1 { flex-basis: 100%; }
+
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
+
+  .nav-link {
+    padding: var(--spacing-md);
+  }
+
+  .modal {
+    max-width: 95%;
+  }
+
+  .device-control-panel {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .device-control-label {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .device-toggle-group {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .toast-container {
+    left: var(--spacing-md);
+    right: var(--spacing-md);
+    max-width: calc(100% - var(--spacing-2xl));
+  }
+
+  .product-card-actions {
+    flex-direction: column;
+  }
+
+  .product-card-actions button {
+    width: 100%;
+  }
+
+  table {
+    font-size: 0.9rem;
+  }
+
+  th, td {
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+}
+
+/* Medium devices (tablets, 641px and up) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .col-12 { flex-basis: 100%; }
+  .col-6 { flex-basis: calc(50% - var(--spacing-md)); }
+  .col-4 { flex-basis: calc(50% - var(--spacing-md)); }
+  .col-3 { flex-basis: calc(33.333% - var(--spacing-md)); }
+  .col-2 { flex-basis: calc(25% - var(--spacing-md)); }
+  .col-1 { flex-basis: calc(16.666% - var(--spacing-md)); }
+
+  .container {
+    max-width: 100%;
+  }
+
+  .device-control-panel {
+    padding: var(--spacing-lg);
+  }
+
+  table {
+    font-size: 0.95rem;
+  }
+}
+
+/* Large devices (desktops, 1025px and up) */
+@media (min-width: 1025px) {
+  .col-12 { flex-basis: 100%; }
+  .col-6 { flex-basis: calc(50% - var(--spacing-md)); }
+  .col-4 { flex-basis: calc(33.333% - var(--spacing-md)); }
+  .col-3 { flex-basis: calc(25% - var(--spacing-md)); }
+  .col-2 { flex-basis: calc(16.666% - var(--spacing-md)); }
+  .col-1 { flex-basis: calc(8.333% - var(--spacing-md)); }
+}
+
+/* ============================================================
+   DEVICE FRAME SIMULATION (375px x 812px Mobile)
+   ============================================================ */
+
+.device-frame-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--spacing-xl);
+  min-height: 100vh;
+  background-color: var(--background-neutral);
+}
+
+.device-frame {
+  width: 375px;
+  height: 812px;
+  background-color: #000;
+  border-radius: 48px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  
+  /* Device bezel effect */
+  padding: 12px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+}
+
+/* Notch for iPhone-style */
+.device-frame::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 28px;
+  background-color: #000;
+  border-radius: 0 0 30px 30px;
+  z-index: 10;
+}
+
+.device-frame-screen {
+  flex: 1;
+  background-color: white;
+  border-radius: 40px;
+  overflow: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.device-frame-header {
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: white;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.device-frame-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.device-frame-footer {
+  border-top: 1px solid var(--border-color);
+  background-color: white;
+  padding: var(--spacing-md);
+  padding-bottom: calc(var(--spacing-md) + env(safe-area-inset-bottom));
+}
+
+/* Mobile Bottom Navigation */
+.mobile-nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-top: 1px solid var(--border-color);
+  background-color: white;
+  padding-bottom: max(var(--spacing-md), env(safe-area-inset-bottom));
+}
+
+.mobile-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md) var(--spacing-sm);
+  color: var(--text-lighter);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  border: none;
+  background: none;
+  font-family: var(--font-family);
+  font-size: 0.75rem;
+}
+
+.mobile-nav-item:hover,
+.mobile-nav-item.active {
+  color: var(--primary-accent);
+}
+
+.mobile-nav-icon {
+  font-size: 1.5rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+.mobile-nav-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+/* ============================================================
+   DESKTOP VS MOBILE VIEW DISPLAY LOGIC
+   ============================================================ */
+
+.desktop-view {
+  display: block;
+}
+
+.mobile-view {
+  display: none;
+}
+
+/* When showing mobile frame */
+body.show-mobile-frame .device-frame-container {
+  display: flex;
+}
+
+body.show-mobile-frame .desktop-view {
+  display: none;
+}
+
+body.show-mobile-frame .mobile-view {
+  display: block;
+}
+
+body.show-desktop-view .device-frame-container {
+  display: none;
+}
+
+body.show-desktop-view .desktop-view {
+  display: block;
+}
+
+body.show-desktop-view .mobile-view {
+  display: none;
+}
+
+/* Hide device control panel in strict mobile-first mode */
+body.show-mobile-frame .device-control-panel {
+  display: none !important;
+}
+
+/* Ensure mobile device screen content scrolls within the mockup */
+.device-frame-screen {
+  width: 100%;
+  height: calc(100% - 72px); /* leave space for header/footer */
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--background-neutral, #FFF2EC);
+  padding: 12px;
+}
+
+.device-frame-header {
+  padding: 8px 12px;
+}
+
+/* ============================================================
+   SINGLE-COLUMN LAYOUT FOR MOBILE
+   ============================================================ */
+
+.mobile-single-column .row {
+  flex-direction: column;
+  margin: 0;
+}
+
+.mobile-single-column .col,
+.mobile-single-column [class*="col-"] {
+  flex-basis: 100% !important;
+  margin: 0;
+}
+
+.mobile-single-column .col-6,
+.mobile-single-column .col-4,
+.mobile-single-column .col-3,
+.mobile-single-column .col-2,
+.mobile-single-column .col-1 {
+  flex-basis: 100% !important;
+}
+
+/* ============================================================
+   MOBILE-OPTIMIZED COMPONENTS
+   ============================================================ */
+
+.mobile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+}
+
+.mobile-grid.full {
+  grid-template-columns: 1fr;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background-color: white;
+  z-index: 1000;
+  transition: left 0.3s ease;
+  overflow-y: auto;
+}
+
+.mobile-drawer.active {
+  left: 0;
+}
+
+.mobile-drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.mobile-drawer.active ~ .mobile-drawer-overlay {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ============================================================
+   TOUCH-FRIENDLY INTERFACES
+   ============================================================ */
+
+@media (hover: none) and (pointer: coarse) {
+  button,
+  .btn,
+  a,
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .nav-link {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+}
+
+/* ============================================================
+   SMALL SCREEN ADJUSTMENTS
+   ============================================================ */
+
+@media (max-width: 375px) {
+  :root {
+    --spacing-xl: 24px;
+    --spacing-2xl: 32px;
+  }
+
+  .device-frame {
+    width: 100%;
+    height: auto;
+    max-height: 100vh;
+    border-radius: 0;
+    padding: 0;
+  }
+
+  .device-frame::before {
+    display: none;
+  }
+
+  .device-frame-screen {
+    border-radius: 0;
+  }
+
+  .container {
+    padding: var(--spacing-md);
+  }
+
+  button,
+  .btn {
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+}
+
+/* ============================================================
+   LANDSCAPE ORIENTATION
+   ============================================================ */
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .device-control-panel {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .container {
+    padding: var(--spacing-md);
+  }
+
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.25rem; }
+  h3 { font-size: 1.1rem; }
+
+  button,
+  .btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .row {
+    gap: var(--spacing-sm);
+    margin: -var(--spacing-sm);
+  }
+
+  .row > * {
+    margin: var(--spacing-sm);
+  }
+}
+
+/* ============================================================
+   PRINT STYLES
+   ============================================================ */
+
+@media print {
+  .device-control-panel,
+  .mobile-nav,
+  button,
+  .btn,
+  .no-print {
+    display: none !important;
+  }
+
+  .device-frame {
+    box-shadow: none;
+    border-radius: 0;
+    width: 100%;
+    padding: 0;
+  }
+
+  body {
+    background-color: white;
+  }
+
+  .card {
+    page-break-inside: avoid;
+  }
+}
+
+/* ============================================================
+   ACCESSIBILITY IMPROVEMENTS
+   ============================================================ */
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: more) {
+  :root {
+    --border-color: #000;
+    --text-lighter: #333;
+  }
+
+  .card,
+  .alert,
+  .modal {
+    border: 2px solid #000;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-neutral: #1a1a1a;
+    --surface-gray: #2d2d2d;
+    --text-dark: #e5e5e5;
+    --text-light: #b0b0b0;
+    --text-lighter: #808080;
+    --border-color: #3d3d3d;
+  }
+
+  body {
+    background-color: var(--background-neutral);
+    color: var(--text-dark);
+  }
+
+  input,
+  textarea,
+  select,
+  .card,
+  .modal,
+  .alert,
+  .toast {
+    background-color: var(--surface-gray);
+    color: var(--text-dark);
+    border-color: var(--border-color);
+  }
+
+  th {
+    background-color: #1f1f1f;
+  }
+
+  .dropdown-menu {
+    background-color: var(--surface-gray);
+  }
+
+  .dropdown-item:hover {
+    background-color: #3d3d3d;
+  }
+}
+
+/* ============================================================
+   UTILITY CLASSES FOR RESPONSIVE DESIGN
+   ============================================================ */
+
+.hidden-mobile {
+  display: none;
+}
+
+@media (min-width: 641px) {
+  .hidden-mobile {
+    display: block;
+  }
+
+  .hidden-desktop {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hidden-desktop {
+    display: none;
+  }
+
+  .visible-mobile {
+    display: block !important;
+  }
+}
+
+/* Responsive text sizes */
+.text-responsive-h1 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+}
+
+.text-responsive-h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.text-responsive-h3 {
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+}
+
+.text-responsive-base {
+  font-size: clamp(0.875rem, 2vw, 1rem);
+}
+
+/* Responsive spacing */
+.p-responsive {
+  padding: clamp(var(--spacing-md), 4vw, var(--spacing-xl));
+}
+
+.m-responsive {
+  margin: clamp(var(--spacing-md), 4vw, var(--spacing-xl));
+}
+
+/* ============================================================
+   SAFE AREA INSETS (For notched devices)
+   ============================================================ */
+
+.safe-area-top {
+  padding-top: max(var(--spacing-md), env(safe-area-inset-top));
+}
+
+.safe-area-bottom {
+  padding-bottom: max(var(--spacing-md), env(safe-area-inset-bottom));
+}
+
+.safe-area-left {
+  padding-left: max(var(--spacing-md), env(safe-area-inset-left));
+}
+
+.safe-area-right {
+  padding-right: max(var(--spacing-md), env(safe-area-inset-right));
+}

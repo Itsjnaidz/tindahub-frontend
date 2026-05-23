@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TindaHub Cart & Checkout</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="show-mobile-frame">
+  <div id="navbar-container"></div>
+
+  <div class="device-control-panel">
+    <div>
+      <span class="text-bold">Mobile checkout</span>
+      <p class="text-light">Review your cart inside the mobile mockup and checkout comfortably.</p>
+    </div>
+    <div class="toggle-group">
+      <button class="device-toggle-btn" data-device="desktop">Desktop</button>
+      <button class="device-toggle-btn active" data-device="mobile">Mobile</button>
+    </div>
+  </div>
+
+  <div class="desktop-view">
+    <div class="page-content container py-xl">
+      <section class="row gap-lg">
+        <div class="col-7">
+          <section class="card card-elevated py-lg px-lg mb-lg">
+            <header class="mb-lg">
+              <h2 class="mb-sm">Your Cart</h2>
+              <p class="text-light">Update quantities or remove items before checkout.</p>
+            </header>
+            <div id="cart-items-list"></div>
+          </section>
+        </div>
+
+        <div class="col-5">
+          <section class="card card-elevated py-lg px-lg mb-lg">
+            <header class="mb-lg">
+              <h2 class="mb-sm">Order Summary</h2>
+            </header>
+            <div class="mb-lg">
+              <p class="text-light text-sm">Total Amount</p>
+              <h3 id="cart-total-amount">₱0.00</h3>
+            </div>
+            <div class="flex-between mb-lg">
+              <button class="btn btn-secondary" data-action="continue-shopping">Continue Shopping</button>
+              <button class="btn btn-danger" data-action="clear-cart">Clear Cart</button>
+            </div>
+            <form id="checkout-form" class="form-card">
+              <div class="form-group mb-md">
+                <label for="shipping-address">Shipping address</label>
+                <textarea id="shipping-address" name="shipping-address" class="input" rows="4" placeholder="Enter your delivery address" required></textarea>
+              </div>
+              <div class="form-group mb-md">
+                <label class="text-light text-sm">Payment method</label>
+                <div class="form-control-group">
+                  <label class="radio-label"><input type="radio" name="payment-method" value="gcash" checked> GCash</label>
+                  <label class="radio-label"><input type="radio" name="payment-method" value="maya"> Maya</label>
+                </div>
+              </div>
+              <div id="gcash-details" class="mb-md">
+                <div class="form-group">
+                  <label for="gcash-number">GCash number</label>
+                  <input id="gcash-number" name="gcash-number" type="tel" class="input" placeholder="09XXXXXXXXX">
+                </div>
+              </div>
+              <div id="maya-details" class="mb-md" style="display: none;">
+                <div class="form-group">
+                  <label for="maya-token">Maya token</label>
+                  <input id="maya-token" name="maya-token" type="text" class="input" placeholder="Enter your Maya token">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Complete Payment</button>
+            </form>
+          </section>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="device-frame-container">
+    <div class="device-frame">
+      <div class="device-frame-header"></div>
+      <div class="device-frame-screen"></div>
+      <div class="device-frame-footer">
+        <nav class="mobile-nav">
+          <a href="/index.html" class="mobile-nav-item"><span>Home</span></a>
+          <a href="/cart.html" class="mobile-nav-item"><span>Cart</span></a>
+          <a href="/orders.html" class="mobile-nav-item"><span>Orders</span></a>
+          <a href="/wallet.html" class="mobile-nav-item"><span>Wallet</span></a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/api/client.js"></script>
+  <script src="/js/api/auth.api.js"></script>
+  <script src="/js/api/cart.api.js"></script>
+  <script src="/js/api/order.api.js"></script>
+  <script src="/js/api/payment.api.js"></script>
+  <script src="/js/components/navbar.js"></script>
+  <script src="/js/components/notification.js"></script>
+  <script src="/js/modules/auth.js"></script>
+  <script src="/js/modules/checkout.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

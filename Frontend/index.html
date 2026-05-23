@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TindaHub Marketplace</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="show-mobile-frame">
+  <div id="navbar-container"></div>
+
+  <div class="device-control-panel">
+    <div>
+      <span class="text-bold">Mobile app view</span>
+      <p class="text-light">Browse products and manage your cart inside the mobile mockup.</p>
+    </div>
+    <div class="toggle-group">
+      <button class="device-toggle-btn" data-device="desktop">Desktop</button>
+      <button class="device-toggle-btn active" data-device="mobile">Mobile</button>
+    </div>
+  </div>
+
+  <div class="desktop-view">
+    <div class="page-content container py-xl">
+      <section class="hero card card-elevated py-xl px-lg mb-xl">
+        <div class="row gap-lg align-center">
+          <div class="col-8">
+            <h1 class="mb-sm">TindaHub Marketplace</h1>
+            <p class="text-light">Discover trending products, filter by stock status, and keep your cart ready for checkout.</p>
+          </div>
+          <div class="col-4 text-right">
+            <div class="badge badge-pill badge-primary-accent">Active products <span id="products-count">0</span></div>
+            <div class="mt-sm">Cart total: <strong id="cart-total">₱0.00</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-elevated py-lg px-lg mb-lg">
+        <div class="row gap-lg align-center mb-md">
+          <div class="col-3">
+            <button class="btn btn-secondary" data-filter="all">All</button>
+            <button class="btn btn-secondary" data-filter="in-stock">In Stock</button>
+            <button class="btn btn-secondary" data-filter="low-stock">Low Stock</button>
+            <button class="btn btn-secondary" data-filter="out-of-stock">Out of Stock</button>
+          </div>
+          <div class="col-5">
+            <input id="product-search" type="search" class="input" placeholder="Search products...">
+          </div>
+          <div class="col-4 text-right">
+            <select id="product-sort" class="select">
+              <option value="newest">Newest</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name A-Z</option>
+              <option value="name-desc">Name Z-A</option>
+            </select>
+          </div>
+        </div>
+        <div id="products-grid" class="row gap-lg"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="device-frame-container">
+    <div class="device-frame">
+      <div class="device-frame-header"></div>
+      <div class="device-frame-screen"></div>
+      <div class="device-frame-footer">
+        <nav class="mobile-nav">
+          <a href="/index.html" class="mobile-nav-item"><span>Home</span></a>
+          <a href="/products.html" class="mobile-nav-item"><span>Products</span></a>
+          <a href="/orders.html" class="mobile-nav-item"><span>Orders</span></a>
+          <a href="/wallet.html" class="mobile-nav-item"><span>Wallet</span></a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/api/client.js"></script>
+  <script src="/js/api/auth.api.js"></script>
+  <script src="/js/api/product.api.js"></script>
+  <script src="/js/api/cart.api.js"></script>
+  <script src="/js/components/navbar.js"></script>
+  <script src="/js/components/productCard.js"></script>
+  <script src="/js/components/notification.js"></script>
+  <script src="/js/modules/auth.js"></script>
+  <script src="/js/modules/marketplace.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
